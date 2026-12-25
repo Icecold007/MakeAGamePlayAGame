@@ -100,7 +100,7 @@
 					pens, cards, dice and a slightly unhinged idea worth playtesting.
 				</p>
 				<p>
-					Prototype something playable in 60 to 120 minutes and spend the rest of the 6-hour evening
+					Prototype something playable in 60 to 120 minutes and spend the rest of the evening
 					teaching, playing and hanging out. Have a favorite board or card game at home? Feel free
 					to bring it along for the tables.
 				</p>
@@ -217,8 +217,8 @@
 			<h2 class="font-display text-2xl font-semibold md:col-span-4">Good to Know</h2>
 			<div class="max-w-[65ch] space-y-5 leading-relaxed text-[#B4BAC9] md:col-span-8">
 				<p>
-					<strong class="text-white">No registration required.</strong> Just drop in at 4:00 PM, grab
-					a seat, and start sketching.
+					<strong class="text-white">Registration is required.</strong> Arrive at 4:00 PM ready to
+					start sketching.
 				</p>
 				<p>
 					<strong class="text-white">Bring your own games.</strong> Got a favorite card, dice, or board
@@ -241,8 +241,7 @@
 				YOUR IDEA. YOUR TABLE.<br /><span class="text-[#FF4554]"> YOUR NIGHT. </span>
 			</h2>
 			<p class="mx-auto max-w-md text-[#A1A7B8]">
-				No registration. No screens. Just show up at 4:00 PM, make something playable, and play
-				until 10:00 PM.
+				No screens. Just show up at 4:00 PM, make something playable, and play until 10:00 PM.
 			</p>
 		</section>
 	</div>
