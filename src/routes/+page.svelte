@@ -95,14 +95,14 @@
 			<h2 class="font-display text-2xl font-semibold md:col-span-4">About the Evening</h2>
 			<div class="max-w-[65ch] space-y-5 leading-relaxed text-[#B4BAC9] md:col-span-8">
 				<p>
-					<strong class="text-white">Make a Game, Play a Game</strong> is a relaxed, hands-on tabletop
-					gathering. No coding, no screens, and no prior game design experience required—just paper, cards,
-					dice, markers, and a fun idea.
+					<strong class="text-white">Make a Game, Play a Game</strong> is for anyone who's ever thought,
+					"I could make a game out of this." A lofi tabletop jam with no wifi, agents, experience, just
+					pens, cards, dice and a slightly unhinged idea worth playtesting.
 				</p>
 				<p>
-					Prototype something playable in 60 to 120 minutes, and spend the rest of the 6-hour
-					evening teaching, playing, and hanging out. Have a favorite board or card game at home?
-					Feel free to bring it along for the tables.
+					Prototype something playable in 60 to 120 minutes and spend the rest of the 6-hour evening
+					teaching, playing and hanging out. Have a favorite board or card game at home? Feel free
+					to bring it along for the tables.
 				</p>
 			</div>
 		</section>
