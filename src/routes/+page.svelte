@@ -86,8 +86,8 @@
 			</h1>
 			<p class="max-w-[60ch] text-lg leading-relaxed text-[#A1A7B8] sm:text-xl">
 				A chill tabletop game night where you spend 60 to 120 minutes prototyping a physical game,
-				either from scratch or by remixing an existing one. After that, just spend the rest of the
-				evening playing it with everyone else for the rest of the evening.
+				either from scratch or by remixing an existing one. Just spend the rest of the evening
+				playing these games with everyone else.
 			</p>
 		</section>
 
