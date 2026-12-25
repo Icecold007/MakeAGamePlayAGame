@@ -85,9 +85,9 @@
 				<span class="text-[#FF4554]">PLAY A GAME.</span>
 			</h1>
 			<p class="max-w-[60ch] text-lg leading-relaxed text-[#A1A7B8] sm:text-xl">
-				A tabletop-only creative evening. Spend an hour or two building a physical game from
-				scratch—then spend the rest of the night explaining your rules, playtesting everyone else's
-				creations, and playing your favorite tabletop games.
+				A chill tabletop game night where you spend 60 to 120 minutes prototyping a physical game,
+				either from scratch or by remixing an existing one. After that, just spend the rest of the
+				evening playing it with everyone else for the rest of the evening.
 			</p>
 		</section>
 
@@ -217,8 +217,8 @@
 			<h2 class="font-display text-2xl font-semibold md:col-span-4">Good to Know</h2>
 			<div class="max-w-[65ch] space-y-5 leading-relaxed text-[#B4BAC9] md:col-span-8">
 				<p>
-					<strong class="text-white">Registration is required.</strong> Arrive at 4:00 PM ready to
-					start sketching.
+					<strong class="text-white">Registration is required.</strong> Arrive at 4:00 PM ready to start
+					sketching.
 				</p>
 				<p>
 					<strong class="text-white">Bring your own games.</strong> Got a favorite card, dice, or board
