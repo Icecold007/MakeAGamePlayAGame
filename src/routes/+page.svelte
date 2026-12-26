@@ -1,49 +1,50 @@
-<script>
-	const CATEGORIES = [
+<script lang="ts">
+	const GAMEPLAN = [
 		{
-			key: 'card_games',
-			title: 'Card Games',
-			shortDesc: 'Design a game powered by decks, hands, drafting, bluffing, or quick combos.',
-			examples: 'Trick-taking, set collection, social deduction, party card games',
-			details:
-				'Blank index cards and markers are all you need. Focus on snappy turns, readable card text, and fun player interaction.',
+			time: '6:00 PM',
+			title: 'Arrive & Pick a Format',
+			desc: 'Come solo or team up. Grab a table and pick Card, Board, Dice, or Strategy.',
 			accent: 'text-[#00C3E3]'
 		},
 		{
-			key: 'board_games',
-			title: 'Board Games',
-			shortDesc: 'Build a shared tabletop world with paths, zones, territories, or grids.',
-			examples: 'Race games, area control, cooperative adventures, tile-laying',
-			details:
-				'Sketch your board on chart paper or cardboard and use coins, tokens, or paper cutouts as pieces.',
+			time: '6:15 – 7:45 PM',
+			title: 'Make It (60–90 mins)',
+			desc: 'Prototype from scratch or remix an existing game using paper, cards, dice, and markers. Rough beats polished.',
 			accent: 'text-[#FF4554]'
 		},
 		{
-			key: 'dice_games',
+			time: '7:45 – 10:00 PM',
+			title: 'Explain & Play',
+			desc: "Teach your rules in two minutes, play everyone's creations, and break out any favorite games brought along.",
+			accent: 'text-[#06D6A0]'
+		}
+	];
+
+	const CATEGORIES = [
+		{
+			title: 'Card Games',
+			desc: 'Decks, hands, bluffing, or quick combos.',
+			accent: 'text-[#00C3E3]'
+		},
+		{
+			title: 'Board Games',
+			desc: 'Paths, grids, territories, and shared maps.',
+			accent: 'text-[#FF4554]'
+		},
+		{
 			title: 'Dice Games',
-			shortDesc: 'Create fast, tactile games built around probability, risk, and lucky rolls.',
-			examples: 'Push-your-luck, roll-and-write, dice drafting, combo builders',
-			details:
-				'Great for quick prototyping—pair a handful of dice with a simple score sheet or a few special rules.',
+			desc: 'Probability, risk, and lucky rolls.',
 			accent: 'text-[#FFD166]'
 		},
 		{
-			key: 'strategy_games',
 			title: 'Strategy Games',
-			shortDesc: 'Craft a game of tough choices, planning ahead, and outsmarting the table.',
-			examples: 'Abstract duels, resource management, tactical skirmishes, engine builders',
-			details:
-				'Keep the ruleset tight so players spend their energy thinking about clever moves rather than reading a manual.',
+			desc: 'Tough choices, planning ahead, and outsmarting the table.',
 			accent: 'text-[#06D6A0]'
 		}
 	];
 
 	const DYNAMICS = [
-		{
-			title: 'Goals',
-			desc: 'How can a player or team win?',
-			accent: 'text-[#FF4554]'
-		},
+		{ title: 'Goal', desc: 'How can a player or team win?', accent: 'text-[#FF4554]' },
 		{
 			title: 'Challenge',
 			desc: "What obstacles might you put in the player's way to make reaching the goal fun and interesting?",
@@ -51,7 +52,7 @@
 		},
 		{
 			title: 'Core Mechanics',
-			desc: 'What core actions or moves does the player do to power the play of the game?',
+			desc: 'What do you actually do on a turn or what moves does the player make to play of the game?',
 			accent: 'text-[#FFD166]'
 		},
 		{
@@ -61,187 +62,215 @@
 		},
 		{
 			title: 'Rules',
-			desc: 'What relationships define what a player can and cannot do in the game?',
+			desc: ' What a player can and cannot do in the game?',
 			accent: 'text-[#FF4554]'
 		},
 		{
 			title: 'Space',
-			desc: 'Where does the game take place, and how does that space affect the game?',
+			desc: 'Where does play happen, and why does it matter?',
 			accent: 'text-[#00C3E3]'
 		}
 	];
 
-	let expandedCategory = $state(null);
+	const EXAMPLES = {
+		remix: {
+			label: 'Remix: Tic-Tac-Toe',
+			subtitle: 'Take a game you know apart—then swap one rule to make it yours.',
+			accent: 'border-[#FFD166] text-[#FFD166]',
+			callout: 'border-[#FFD166] bg-[#FFD166]/[0.08] text-[#FFD166]',
+			twistLabel: 'The Twist',
+			twist: 'Once you have 3 marks down, your oldest mark disappears on your next turn.',
+			parts: [
+				{ title: 'Goal', text: 'Get three of your marks in a row.', accent: 'text-[#FF4554]' },
+				{
+					title: 'Challenge',
+					text: 'Your opponent is trying to block you.',
+					accent: 'text-[#00C3E3]'
+				},
+				{ title: 'Core Mechanics', text: 'Place a mark, and block.', accent: 'text-[#FFD166]' },
+				{ title: 'Components', text: 'Paper and a pen.', accent: 'text-[#06D6A0]' },
+				{
+					title: 'Rules',
+					text: 'Take turns. One mark each turn, in an empty square only.',
+					accent: 'text-[#FF4554]'
+				},
+				{ title: 'Space', text: 'A 3×3 grid.', accent: 'text-[#00C3E3]' }
+			]
+		},
+		scratch: {
+			label: 'From Scratch: Quick Bluff',
+			subtitle: 'Build something new by filling in the same six pieces.',
+			accent: 'border-[#00C3E3] text-[#00C3E3]',
+			callout: 'border-[#00C3E3] bg-[#00C3E3]/[0.08] text-[#00C3E3]',
+			twistLabel: 'Keep It Light',
+			twist: 'Sketch numbers on index cards—no art needed to start playtesting.',
+			parts: [
+				{
+					title: 'Goal',
+					text: 'Be the first player to get rid of all your cards.',
+					accent: 'text-[#FF4554]'
+				},
+				{
+					title: 'Challenge',
+					text: 'Others can call "Bluff!" if they think you are lying.',
+					accent: 'text-[#00C3E3]'
+				},
+				{
+					title: 'Core Mechanics',
+					text: 'Play cards face-down, declare a value, or challenge a play.',
+					accent: 'text-[#FFD166]'
+				},
+				{
+					title: 'Components',
+					text: '20–30 index cards numbered 1–5 and a marker.',
+					accent: 'text-[#06D6A0]'
+				},
+				{
+					title: 'Rules',
+					text: 'Play 1–2 cards face-down per turn. Caught lying? Pick up the whole pile.',
+					accent: 'text-[#FF4554]'
+				},
+				{
+					title: 'Space',
+					text: 'A single center discard pile where everyone plays.',
+					accent: 'text-[#00C3E3]'
+				}
+			]
+		}
+	} as const;
+
+	let activeExample: keyof typeof EXAMPLES = $state('remix');
 </script>
 
 <main class="min-h-screen bg-[#0A0C10] px-6 text-[#F4F6FA] md:px-12 lg:px-20">
 	<div class="mx-auto max-w-4xl">
 		<section class="border-b border-white/10 pt-28 pb-24">
 			<p class="mb-6 text-xs tracking-[0.2em] text-[#00C3E3] uppercase slashed-zero">
-				27 December 2026 · AlwaysBeCooking, Narengi Tiniali · 4:00 PM – 10:00 PM
+				27 Dec 2026 · AlwaysBeCooking, Narengi Tiniali · 6 PM – 10 PM
 			</p>
 			<h1 class="font-display mb-8 text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl">
 				MAKE A GAME.<br />
 				<span class="text-[#FF4554]">PLAY A GAME.</span>
 			</h1>
-			<p class="max-w-[60ch] text-lg leading-relaxed text-[#A1A7B8] sm:text-xl">
-				A chill tabletop game night where you spend 60 to 120 minutes prototyping a physical game,
-				either from scratch or by remixing an existing one. Just spend the rest of the evening
-				playing these games with everyone else.
+			<p class="max-w-[55ch] text-lg leading-relaxed text-[#A1A7B8] sm:text-xl">
+				A lo-fi, screen-free tabletop night. Build a game (or modify an old one), then spend the
+				rest of the evening playing it together.
 			</p>
 		</section>
 
 		<section class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
-			<h2 class="font-display text-2xl font-semibold md:col-span-4">About the Evening</h2>
-			<div class="max-w-[65ch] space-y-5 leading-relaxed text-[#B4BAC9] md:col-span-8">
-				<p>
-					<strong class="text-white">Make a Game, Play a Game</strong> is for anyone who's ever thought,
-					"I could make a game out of this." A lofi tabletop jam with no wifi, agents, experience, just
-					pens, cards, dice and a slightly unhinged idea worth playtesting.
-				</p>
-				<p>
-					Prototype something playable in 60 to 120 minutes and spend the rest of the evening
-					teaching, playing and hanging out. Have a favorite board or card game at home? Feel free
-					to bring it along for the tables.
-				</p>
-			</div>
-		</section>
-
-		<section id="categories" class="border-b border-white/10 py-20">
-			<h2 class="font-display mb-10 text-2xl font-semibold">Tabletop Categories</h2>
-			<div class="divide-y divide-white/10 border-y border-white/10">
-				{#each CATEGORIES as cat, i}
-					<button
-						type="button"
-						class="w-full cursor-pointer py-7 text-left transition-colors hover:bg-white/[0.02] focus:outline-none"
-						onclick={() => (expandedCategory = expandedCategory === cat.key ? null : cat.key)}
-					>
-						<div class="flex items-baseline justify-between gap-4">
-							<div class="flex items-baseline gap-5">
-								<span class="text-sm slashed-zero {cat.accent}">0{i + 1}</span>
-								<h3 class="font-display text-2xl font-semibold text-white">{cat.title}</h3>
-							</div>
-							<span class="text-sm text-[#A1A7B8]">
-								{expandedCategory === cat.key ? 'Less −' : 'Explore +'}
-							</span>
-						</div>
-						<p class="mt-2 ml-10 max-w-[65ch] text-[#A1A7B8]">{cat.shortDesc}</p>
-						{#if expandedCategory === cat.key}
-							<div class="mt-4 ml-10 max-w-[65ch] space-y-2 text-sm text-[#C8CEDB]">
-								<p><strong class="text-white">Examples:</strong> {cat.examples}</p>
-								<p class="text-[#9CA3B5]">{cat.details}</p>
-							</div>
-						{/if}
-					</button>
-				{/each}
-			</div>
-		</section>
-
-		<section class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
-			<div class="md:col-span-4">
-				<h2 class="font-display text-2xl font-semibold">Dynamics of the Game</h2>
-				<p class="mt-3 text-sm leading-relaxed text-[#7E8596]">
-					Six building blocks to help you shape your tabletop game from scratch.
-				</p>
-			</div>
-			<div class="max-w-[65ch] space-y-8 md:col-span-8">
-				{#each DYNAMICS as item, i}
+			<h2 class="font-display text-2xl font-semibold md:col-span-4">The Gameplan</h2>
+			<ol class="max-w-[65ch] space-y-8 md:col-span-8">
+				{#each GAMEPLAN as step}
 					<div>
-						<h3 class="font-display mb-1 text-xl font-semibold {item.accent}">
-							<span class="mr-2 text-sm slashed-zero opacity-75">0{i + 1}</span>{item.title}
-						</h3>
-						<p class="leading-relaxed text-[#B4BAC9]">{item.desc}</p>
+						<p
+							class="mb-1 text-xs font-semibold tracking-widest uppercase slashed-zero {step.accent}"
+						>
+							{step.time}
+						</p>
+						<h3 class="font-display mb-1 text-xl font-semibold text-white">{step.title}</h3>
+						<p class="leading-relaxed text-[#B4BAC9]">{step.desc}</p>
 					</div>
 				{/each}
-			</div>
-		</section>
-
-		<section class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
-			<h2 class="font-display text-2xl font-semibold md:col-span-4">How It Works</h2>
-			<ol class="max-w-[65ch] space-y-5 text-[#B4BAC9] md:col-span-8">
-				<li>
-					<span class="mr-3 text-[#00C3E3] slashed-zero">01</span><strong class="text-white">
-						Register
-					</strong> — Register now, then come solo or team up at the event.
-				</li>
-				<li>
-					<span class="mr-3 text-[#00C3E3] slashed-zero">02</span><strong class="text-white">
-						Pick a Format
-					</strong> — Choose Card, Board, Dice, or Strategy and sketch out the six dynamics.
-				</li>
-				<li>
-					<span class="mr-3 text-[#00C3E3] slashed-zero">03</span><strong class="text-white">
-						Make Your Game (60–120 Mins)
-					</strong> — Prototype a playable version using simple physical materials.
-				</li>
-				<li>
-					<span class="mr-3 text-[#00C3E3] slashed-zero">04</span><strong class="text-white">
-						Explain & Play (Rest of the Evening)
-					</strong> — Teach your rules, playtest what everyone else made, and break out any tabletop games
-					brought to the table.
-				</li>
 			</ol>
 		</section>
 
 		<section class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
-			<h2 class="font-display text-2xl font-semibold md:col-span-4">Event Details</h2>
-			<dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:col-span-8">
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Date</dt>
-					<dd class="text-lg text-white slashed-zero">27 December 2026</dd>
-				</div>
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Venue</dt>
-					<dd class="text-lg text-white">AlwaysBeCooking, Narengi Tiniali</dd>
-				</div>
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Time</dt>
-					<dd class="text-lg text-white slashed-zero">4:00 PM – 10:00 PM</dd>
-				</div>
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Duration</dt>
-					<dd class="text-lg text-white slashed-zero">6 Hours</dd>
-				</div>
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Time to Make</dt>
-					<dd class="text-lg text-white slashed-zero">60 – 120 Mins</dd>
-				</div>
-				<div>
-					<dt class="mb-1 text-xs tracking-widest text-[#7E8596] uppercase">Explain & Play</dt>
-					<dd class="text-lg text-white">Rest of the Evening</dd>
-				</div>
-			</dl>
+			<h2 class="font-display text-2xl font-semibold md:col-span-4">Good to Know</h2>
+			<ul class="max-w-[65ch] space-y-4 leading-relaxed text-[#B4BAC9] md:col-span-8">
+				<li>
+					<strong class="text-white">Registration:</strong> Required—show up by 6:00 PM ready to sketch.
+				</li>
+				<li>
+					<strong class="text-white">Bring(Optional):</strong> Any favorites you want to bring along.
+				</li>
+				<!-- <li>
+					<strong class="text-white">BYOG:</strong> Got a go-to board or card game? Bring it for open
+					play.
+				</li> -->
+			</ul>
+		</section>
+
+		<section id="categories" class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
+			<h2 class="font-display text-2xl font-semibold md:col-span-4">Tabletop Categories</h2>
+			<ul class="divide-y divide-white/10 border-y border-white/10 md:col-span-8">
+				{#each CATEGORIES as cat, i}
+					<li class="flex flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:gap-5">
+						<div class="flex items-baseline gap-4 sm:w-52 sm:shrink-0">
+							<span class="text-sm slashed-zero {cat.accent}">0{i + 1}</span>
+							<h3 class="font-display text-xl font-semibold text-white">{cat.title}</h3>
+						</div>
+						<p class="ml-8 text-[#A1A7B8] sm:ml-0">{cat.desc}</p>
+					</li>
+				{/each}
+			</ul>
 		</section>
 
 		<section class="grid gap-8 border-b border-white/10 py-20 md:grid-cols-12">
-			<h2 class="font-display text-2xl font-semibold md:col-span-4">Good to Know</h2>
-			<div class="max-w-[65ch] space-y-5 leading-relaxed text-[#B4BAC9] md:col-span-8">
-				<p>
-					<strong class="text-white">Registration is required.</strong> Arrive at 4:00 PM ready to start
-					sketching.
+			<div class="md:col-span-4">
+				<h2 class="font-display text-2xl font-semibold">The six parts of a game</h2>
+				<p class="mt-2 text-sm leading-relaxed text-[#7E8596]">
+					Answer these six questions and you have a playable game.
 				</p>
-				<p>
-					<strong class="text-white">Bring your own games.</strong> Got a favorite card, dice, or board
-					game you want to share? Bring it along for the open play tables.
+			</div>
+			<dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 md:col-span-8">
+				{#each DYNAMICS as item}
+					<div>
+						<dt class="font-display mb-1 text-lg font-semibold {item.accent}">{item.title}</dt>
+						<dd class="text-sm leading-relaxed text-[#B4BAC9]">{item.desc}</dd>
+					</div>
+				{/each}
+			</dl>
+		</section>
+
+		<section class="border-b border-white/10 py-20">
+			<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+				<div>
+					<h2 class="font-display text-2xl font-semibold text-white">See It in Action</h2>
+					<p class="mt-1 text-sm text-[#7E8596]">{EXAMPLES[activeExample].subtitle}</p>
+				</div>
+
+				<div class="inline-flex w-fit gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-1">
+					{#each Object.entries(EXAMPLES) as [key, ex]}
+						<button
+							type="button"
+							onclick={() => (activeExample = key as keyof typeof EXAMPLES)}
+							class="cursor-pointer rounded-md px-3 py-1.5 text-xs font-semibold tracking-wider uppercase transition-colors {activeExample ===
+							key
+								? `border ${ex.accent} bg-white/[0.06]`
+								: 'border border-transparent text-[#9CA3B5] hover:text-white'}"
+						>
+							{ex.label}
+						</button>
+					{/each}
+				</div>
+			</div>
+
+			<dl class="grid gap-x-10 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-2">
+				{#each EXAMPLES[activeExample].parts as part}
+					<div class="py-5">
+						<dt class="font-display mb-1 text-base font-semibold {part.accent}">{part.title}</dt>
+						<dd class="text-sm leading-relaxed text-[#C8CEDB]">{part.text}</dd>
+					</div>
+				{/each}
+			</dl>
+
+			<div class="mt-6 rounded-r-lg border-l-4 px-5 py-4 {EXAMPLES[activeExample].callout}">
+				<p class="mb-1 text-xs font-bold tracking-[0.18em] uppercase">
+					{EXAMPLES[activeExample].twistLabel}
 				</p>
-				<p>
-					<strong class="text-white">Keep it rough and playable.</strong> Stick figures and hand-drawn
-					cards beat unfinished artwork—aim for something you can explain in two minutes and play right
-					away.
-				</p>
-				<p>
-					<strong class="text-white">Bring your favorite supplies.</strong> Feel free to bring pens, markers,
-					index cards, dice, or craft bits if you have them.
+				<p class="text-base font-medium text-white">
+					{EXAMPLES[activeExample].twist}
 				</p>
 			</div>
 		</section>
 
 		<section class="py-28 text-center">
 			<h2 class="font-display mb-5 text-4xl font-bold sm:text-6xl">
-				YOUR IDEA. YOUR TABLE.<br /><span class="text-[#FF4554]"> YOUR NIGHT. </span>
+				YOUR IDEA. YOUR TABLE.<br /><span class="text-[#FF4554]">YOUR NIGHT.</span>
 			</h2>
 			<p class="mx-auto max-w-md text-[#A1A7B8]">
-				No screens. Just show up at 4:00 PM, make something playable, and play until 10:00 PM.
+				No Wi-Fi. No experience needed. Just show up and play.
 			</p>
 		</section>
 	</div>
