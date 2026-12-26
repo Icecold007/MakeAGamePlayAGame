@@ -13,7 +13,7 @@
 			accent: 'text-[#FF4554]'
 		},
 		{
-			time: '7:45 – 10:00 PM',
+			time: '7:45 – 9:00 PM',
 			title: 'Explain & Play',
 			desc: "Teach your rules in two minutes, play everyone's creations, and break out any favorite games brought along.",
 			accent: 'text-[#06D6A0]'
@@ -98,41 +98,41 @@
 			]
 		},
 		scratch: {
-			label: 'From Scratch: Quick Bluff',
+			label: 'From Scratch: Coin Flick Race',
 			subtitle: 'Build something new by filling in the same six pieces.',
 			accent: 'border-[#00C3E3] text-[#00C3E3]',
 			callout: 'border-[#00C3E3] bg-[#00C3E3]/[0.08] text-[#00C3E3]',
 			twistLabel: 'Keep It Light',
-			twist: 'Sketch numbers on index cards—no art needed to start playtesting.',
+			twist: 'Draw a few "boost" or "mud" zones right onto the track.',
 			parts: [
 				{
 					title: 'Goal',
-					text: 'Be the first player to get rid of all your cards.',
+					text: 'First coin to cross the finish line wins.',
 					accent: 'text-[#FF4554]'
 				},
 				{
 					title: 'Challenge',
-					text: 'Others can call "Bluff!" if they think you are lying.',
+					text: 'Flick off the paper track, and you go back to start.',
 					accent: 'text-[#00C3E3]'
 				},
 				{
 					title: 'Core Mechanics',
-					text: 'Play cards face-down, declare a value, or challenge a play.',
+					text: 'Flick a coin with your finger to move forward.',
 					accent: 'text-[#FFD166]'
 				},
 				{
 					title: 'Components',
-					text: '20–30 index cards numbered 1–5 and a marker.',
+					text: '1 sheet of paper, a pen, and a coin per player.',
 					accent: 'text-[#06D6A0]'
 				},
 				{
 					title: 'Rules',
-					text: 'Play 1–2 cards face-down per turn. Caught lying? Pick up the whole pile.',
+					text: 'Take turns flicking once. Stay on the track, or reset to the starting line.',
 					accent: 'text-[#FF4554]'
 				},
 				{
 					title: 'Space',
-					text: 'A single center discard pile where everyone plays.',
+					text: 'A winding path drawn across a single sheet of paper.',
 					accent: 'text-[#00C3E3]'
 				}
 			]
@@ -146,7 +146,7 @@
 	<div class="mx-auto max-w-4xl">
 		<section class="border-b border-white/10 pt-28 pb-24">
 			<p class="mb-6 text-xs tracking-[0.2em] text-[#00C3E3] uppercase slashed-zero">
-				27 Dec 2026 · AlwaysBeCooking, Narengi Tiniali · 6 PM – 10 PM
+				27 Dec 2026 · AlwaysBeCooking, Narengi Tiniali · 6 PM – 9 PM
 			</p>
 			<h1 class="font-display mb-8 text-5xl leading-[1.02] font-bold tracking-tight sm:text-7xl">
 				MAKE A GAME.<br />
